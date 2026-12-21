@@ -1,0 +1,32 @@
+# Only the code and documentation of this repository are tracked. Everything the
+# README creates at the top level (SAM 3D Objects checkout, CUTLASS, IO caches,
+# work and run directories) stays local.
+/*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/__init__.py
+!/asset/
+!/baseline/
+!/dataset/
+!/deploy/
+!/exp/
+!/installation/
+!/quantization/
+!/solver/
+!/utils/
+!/visualization/
+
+# Datasets built by dataset/*/prepare_dataset.py: only the scripts are tracked
+/dataset/sa3dao/*
+!/dataset/sa3dao/prepare_dataset.py
+/dataset/adt/*
+!/dataset/adt/build_selection.py
+!/dataset/adt/prepare_dataset.py
+!/dataset/adt/selection_layout40.json
+
+# Python / editors
+__pycache__/
+*.py[cod]
+.idea/
+.vscode/

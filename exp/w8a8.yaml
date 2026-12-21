@@ -1,0 +1,31 @@
+a_qconfig:
+  quantizer: DynamicPerTokenFakeQuantize
+  observer: AvgMinMaxObserver
+  bit: 8
+  symmetric: false
+  ch_axis: -1
+w_qconfig:
+  quantizer: AdaRoundFakeQuantize
+  observer: MSEObserver
+  bit: 8
+  symmetric: true
+  ch_axis: 0
+recon:
+  batch_size: 1
+  iters: 20000
+  lr_w: 1.0e-3
+  lr_d: 5.0e-4
+  lr_rho: 1.0e-4      # GPR: activation clip ratio rho
+  gpr_lambda_boundary: 1.0   # GPR: boundary-token term L_bnd (shape-stream ss units)
+  gpr_lambda_contrast: 1.0   # GPR: cross-boundary contrast term L_con (6-neighbour token edges)
+  p: 2.0
+  warm_up: 0.2
+  weight: 0.01
+  b_range: [20, 2]
+ptq4sam3d:
+  csr:               # CSR, cross-stream reparameterization
+    adaln: true
+    rms: true
+    ln: true
+  gpr: true          # GPR, geometry-preserving reconstruction (clip rho, GSS pose weights, L_bnd + L_con)
+  attention: sdpa    # sdpa | xformers | naive (naive: dense ss_generator attention only)

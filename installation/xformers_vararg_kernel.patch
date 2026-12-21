@@ -1,0 +1,15 @@
+--- a/triton/vararg_kernel.py
++++ b/triton/vararg_kernel.py
+@@ -179,7 +179,11 @@
+     fn = next(iter(_locals.values()))
+ 
+     jitted_fn = triton.jit(fn)
+-    jitted_fn.src = new_src
++    # Triton >= 3.3 forbids assigning JITFunction.src directly
++    if hasattr(jitted_fn, "_unsafe_update_src"):
++        jitted_fn._unsafe_update_src(new_src)
++    else:
++        jitted_fn.src = new_src
+     return jitted_fn
+ 
+ 

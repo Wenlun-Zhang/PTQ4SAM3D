@@ -1,0 +1,20 @@
+a_qconfig:
+  quantizer: DynamicPerTokenFakeQuantize
+  observer: AvgMinMaxObserver
+  bit: 4
+  symmetric: false
+  ch_axis: -1
+w_qconfig:
+  quantizer: AdaRoundFakeQuantize
+  observer: MSEObserver
+  bit: 4
+  symmetric: true
+  ch_axis: 0
+veta:
+  alpha: 0.5
+  kappa: 1.0
+  weights: gptq
+  gptq: {block_size: 128, damp: 0.01, act_order: false}
+  hadamard_seed: 0
+  factor_dtype: fp16
+  buffer_gb: 12

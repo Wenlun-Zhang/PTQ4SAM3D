@@ -1,0 +1,14 @@
+a_qconfig:
+  quantizer: DynamicPerTokenFakeQuantize
+  observer: AvgMinMaxObserver
+  bit: 8
+  symmetric: false
+  ch_axis: -1
+w_qconfig:
+  quantizer: AdaRoundFakeQuantize
+  observer: MSEObserver
+  bit: 4
+  symmetric: true
+  ch_axis: 0
+repq:
+  scope: all
