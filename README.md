@@ -2,15 +2,17 @@
 
 # PTQ4SAM3D: Post-Training Quantization for 3Dfying Anything Model
 
-Wenlun Zhang<sup>1</sup> &emsp;
-Yunshan Zhong<sup>2</sup> &emsp;
-Zihao Ding<sup>1</sup> &emsp;
-Zhen Xu<sup>1</sup> &emsp;
-Xinghao Lu<sup>1</sup> &emsp;
-Kentaro Yoshioka<sup>1</sup>
+**Wenlun Zhang**<sup>1</sup> &emsp;
+**Yunshan Zhong**<sup>2</sup> &emsp;
+**Zihao Ding**<sup>1</sup> &emsp;
+**Zhen Xu**<sup>1</sup> &emsp;
+**Xinghao Lu**<sup>1</sup> &emsp;
+**Kentaro Yoshioka**<sup>1</sup>
 
-<sup>1</sup> Keio University <br>
-<sup>2</sup> Hainan University <br>
+<sup>1</sup> **Keio University** <br>
+<sup>2</sup> **Hainan University** <br>
+
+<a href="https://arxiv.org/abs/2612.35145"><img src="https://img.shields.io/badge/Paper-arXiv-red"></a>
 
 </div>
 
@@ -324,5 +326,10 @@ This work uses [SAM 3D Objects](https://github.com/facebookresearch/sam-3d-objec
 If you find this repo is useful, please cite our paper. Thanks.
 
 ```bibtex
-TODO
+@article{zhang2026ptq4sam3d,
+  title={PTQ4SAM3D: Post-Training Quantization for 3Dfying Anything Model},
+  author={Zhang, Wenlun and Zhong, Yunshan and Ding, Zihao and Xu, Zhen and Lu, Xinghao and Yoshioka, Kentaro},
+  journal={arXiv preprint arXiv:2612.35145},
+  year={2026}
+}
 ```
